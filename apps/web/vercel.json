@@ -1,7 +1,7 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://gitm-api.vercel.app/api/:path*" },
-    { "source": "/auth/:path*", "destination": "https://gitm-api.vercel.app/auth/:path*" },
+    { "source": "/api/:path*", "destination": "https://git-maintainer-api.vercel.app/api/:path*" },
+    { "source": "/auth/:path*", "destination": "https://git-maintainer-api.vercel.app/auth/:path*" },
     { "source": "/((?!api|auth|assets|.*\\..*).*)", "destination": "/index.html" }
   ],
   "headers": [
