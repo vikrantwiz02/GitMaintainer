@@ -23,28 +23,26 @@ export function useFilters() {
     );
   }
 
-  // Single atomic call: avoids double-setSearchParams race where both calls
-  // see the same pre-update prev and the second overwrites the first.
+  // Toggle group independently — repo filter is preserved so they can stack.
   function selectGroup(groupId: string) {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        if (groupId) next.set('group', groupId);
+        if (groupId && prev.get('group') !== groupId) next.set('group', groupId);
         else next.delete('group');
-        next.delete('repo');
         return next;
       },
       { replace: true },
     );
   }
 
+  // Toggle repo independently — group filter is preserved so they can stack.
   function selectRepo(repoName: string) {
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        if (repoName) next.set('repo', repoName);
+        if (repoName && prev.get('repo') !== repoName) next.set('repo', repoName);
         else next.delete('repo');
-        next.delete('group');
         return next;
       },
       { replace: true },

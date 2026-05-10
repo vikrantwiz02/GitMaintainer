@@ -90,7 +90,7 @@ export function Sidebar({
       count: items.filter((i) => i.issue.repository.nameWithOwner === name).length,
     }));
 
-  const isAllActive = !filters.group && !filters.repo;
+  const isAllActive = !filters.group && !filters.repo && !filters.query;
   const pct =
     rateLimit.remaining !== null ? Math.min(100, Math.round((rateLimit.remaining / 5000) * 100)) : null;
 
@@ -148,7 +148,7 @@ export function Sidebar({
               icon={g.icon}
               label={g.label}
               count={count}
-              active={filters.group === g.id && !filters.repo}
+              active={filters.group === g.id}
               expanded={expanded}
               pulse={g.pulse}
               onClick={() => selectGroup(g.id)}
