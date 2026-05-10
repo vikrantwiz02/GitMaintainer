@@ -1,3 +1,4 @@
+import { handle } from 'hono/vercel';
 import { createApp } from './app.js';
 
-export default createApp().fetch;
+export default handle(createApp());
