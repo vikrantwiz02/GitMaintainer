@@ -1,0 +1,56 @@
+export type ContributionStatus =
+  | 'URGENT_FIX_REQUESTED'
+  | 'ACTION_NEEDED'
+  | 'IN_REVIEW'
+  | 'APPROVED_READY_TO_MERGE'
+  | 'NEEDS_PR'
+  | 'DRAFT_IN_PROGRESS'
+  | 'WAITING_FOR_FEEDBACK'
+  | 'APPROVED_MERGED'
+  | 'WATCHING'
+  | 'WATCHING_STALE'
+  | 'CLOSED';
+
+export const STATUS_PRIORITY: Record<ContributionStatus, number> = {
+  URGENT_FIX_REQUESTED: 0,
+  ACTION_NEEDED: 1,
+  IN_REVIEW: 2,
+  APPROVED_READY_TO_MERGE: 3,
+  NEEDS_PR: 4,
+  DRAFT_IN_PROGRESS: 5,
+  WAITING_FOR_FEEDBACK: 6,
+  APPROVED_MERGED: 7,
+  WATCHING: 8,
+  WATCHING_STALE: 9,
+  CLOSED: 10,
+};
+
+export const STATUS_LABELS: Record<ContributionStatus, string> = {
+  URGENT_FIX_REQUESTED: 'Fix Requested',
+  ACTION_NEEDED: 'Action Needed',
+  IN_REVIEW: 'In Review',
+  APPROVED_READY_TO_MERGE: 'Ready to Merge',
+  NEEDS_PR: 'Needs PR',
+  DRAFT_IN_PROGRESS: 'Draft WIP',
+  WAITING_FOR_FEEDBACK: 'Waiting',
+  APPROVED_MERGED: 'Merged',
+  WATCHING: 'Watching',
+  WATCHING_STALE: 'Stale',
+  CLOSED: 'Closed',
+};
+
+export type StatusGroup = 'urgent' | 'in_progress' | 'waiting' | 'done' | 'watching' | 'closed';
+
+export const STATUS_GROUPS: Record<ContributionStatus, StatusGroup> = {
+  URGENT_FIX_REQUESTED: 'urgent',
+  ACTION_NEEDED: 'urgent',
+  IN_REVIEW: 'in_progress',
+  APPROVED_READY_TO_MERGE: 'in_progress',
+  NEEDS_PR: 'in_progress',
+  DRAFT_IN_PROGRESS: 'in_progress',
+  WAITING_FOR_FEEDBACK: 'waiting',
+  APPROVED_MERGED: 'done',
+  WATCHING: 'watching',
+  WATCHING_STALE: 'watching',
+  CLOSED: 'closed',
+};

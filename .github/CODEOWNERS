@@ -1,0 +1,9 @@
+# Global owner — required review on all PRs
+* @vikrantwiz02
+
+# Package-specific owners (inherit global if not overridden)
+/apps/api/             @vikrantwiz02
+/apps/web/             @vikrantwiz02
+/packages/types/       @vikrantwiz02
+/packages/github-graphql/ @vikrantwiz02
+/.github/              @vikrantwiz02

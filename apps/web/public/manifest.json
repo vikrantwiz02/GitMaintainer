@@ -1,0 +1,13 @@
+{
+  "name": "GitHub Maintainer",
+  "short_name": "GitMaintainer",
+  "description": "Real-time GitHub contribution dashboard",
+  "theme_color": "#1f2937",
+  "background_color": "#111827",
+  "display": "standalone",
+  "start_url": "/dashboard",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

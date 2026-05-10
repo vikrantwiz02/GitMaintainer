@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# Cancel redundant runs for the same branch/PR
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint · Typecheck · Test · Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # ── Quality gates (run in parallel via separate jobs is ideal,
+      #    but sequential keeps the log clean for a small monorepo) ──────────
+
+      - name: Typecheck
+        run: pnpm -r run typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Coverage (main branch only)
+        if: github.ref == 'refs/heads/main'
+        run: pnpm test:coverage
+
+      # ── Build verification (catches missing env vars, import errors) ───────
+
+      - name: Build API
+        run: pnpm --filter @gitm/api build
+
+      - name: Build Web
+        run: pnpm --filter @gitm/web build
+        env:
+          VITE_API_URL: ''   # empty = same-origin proxy via vercel.json rewrites
+
+      # ── Upload build artifacts for the deploy job ─────────────────────────
+
+      - name: Upload dist artifacts
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ github.sha }}
+          path: |
+            apps/api/dist
+            apps/web/dist
+          retention-days: 1

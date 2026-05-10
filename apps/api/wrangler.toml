@@ -1,0 +1,18 @@
+# Cloudflare Workers alternative deployment config
+name = "gitm-api"
+main = "src/index.ts"
+compatibility_date = "2024-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+CORS_ORIGIN = "https://githubmaintainer.site"
+API_URL = "https://api.githubmaintainer.site"
+NODE_ENV = "production"
+
+# Store secrets with: wrangler secret put GITHUB_CLIENT_SECRET
+# wrangler secret put GITHUB_CLIENT_ID
+# wrangler secret put SESSION_SECRET
+
+[[routes]]
+pattern = "api.githubmaintainer.site/*"
+zone_name = "githubmaintainer.site"
