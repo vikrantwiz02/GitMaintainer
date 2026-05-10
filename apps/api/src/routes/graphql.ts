@@ -5,7 +5,7 @@ import { verifySession } from '../lib/session.js';
 
 export const graphqlRoute = new Hono();
 
-graphqlRoute.post('/graphql', async (c) => {
+graphqlRoute.post('/', async (c) => {
   const sessionCookie = getCookie(c, 'gitm_session');
   if (!sessionCookie) {
     return c.json({ error: 'Unauthorized' }, 401);

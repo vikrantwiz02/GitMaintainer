@@ -24,7 +24,7 @@ authRoutes.get('/github', (c) => {
 
   const params = new URLSearchParams({
     client_id: config.GITHUB_CLIENT_ID,
-    redirect_uri: `${config.API_URL}/auth/github/callback`,
+    redirect_uri: `${config.API_URL}/api/auth/github/callback`,
     scope: 'read:user repo read:org',
     state,
   });

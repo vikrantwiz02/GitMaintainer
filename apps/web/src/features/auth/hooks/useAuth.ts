@@ -6,12 +6,12 @@ export function useAuth() {
   const queryClient = useQueryClient();
 
   function login() {
-    window.location.href = `${API_URL}/auth/github`;
+    window.location.href = `${API_URL}/api/auth/github`;
   }
 
   async function logout() {
     try {
-      await fetch(`${API_URL}/auth/logout`, { method: 'POST', credentials: 'include' });
+      await fetch(`${API_URL}/api/auth/logout`, { method: 'POST', credentials: 'include' });
     } finally {
       queryClient.clear();
       window.location.href = '/';

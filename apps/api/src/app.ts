@@ -9,7 +9,7 @@ import { graphqlRoute } from './routes/graphql.js';
 import { healthRoute } from './routes/health.js';
 
 export function createApp() {
-  const app = new Hono();
+  const app = new Hono().basePath('/api');
 
   app.use('*', logger());
   app.use('*', secureHeaders());
@@ -31,8 +31,8 @@ export function createApp() {
 
   app.route('/health', healthRoute);
   app.route('/auth', authRoutes);
-  app.use('/api/*', rateLimitMiddleware);
-  app.route('/api', graphqlRoute);
+  app.use('/graphql', rateLimitMiddleware);
+  app.route('/graphql', graphqlRoute);
 
   app.notFound((c) => c.json({ error: 'Not found' }, 404));
   app.onError((err, c) => {

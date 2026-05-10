@@ -7,7 +7,7 @@ export function useUser() {
   return useQuery({
     queryKey: ['auth', 'me'],
     queryFn: async (): Promise<AuthUser | null> => {
-      const res = await fetch(`${API_URL}/auth/me`, { credentials: 'include' });
+      const res = await fetch(`${API_URL}/api/auth/me`, { credentials: 'include' });
       if (!res.ok) return null;
       const data = (await res.json()) as { user: AuthUser | null };
       return data.user;
