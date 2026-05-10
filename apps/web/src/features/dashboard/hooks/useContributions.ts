@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ASSIGNED_ISSUES_QUERY, WATCHED_ISSUES_QUERY, buildWatchedQuery } from '@gitm/github-graphql';
+import { ASSIGNED_ISSUES_QUERY, buildAssignedQuery, WATCHED_ISSUES_QUERY, buildWatchedQuery } from '@gitm/github-graphql';
 import type { AssignedIssuesResponse, WatchedIssuesResponse } from '@gitm/github-graphql';
 import type { GitHubIssue, GitHubPR, RateLimit } from '@gitm/types';
 import { STATUS_PRIORITY, STATUS_GROUPS } from '@gitm/types';
@@ -61,11 +61,12 @@ export function useContributions() {
     queryFn: async (): Promise<GitHubIssue[]> => {
       const allIssues: GitHubIssue[] = [];
       let cursor: string | null = null;
+      const queryString = buildAssignedQuery();
 
       do {
         const result: GraphQLResponse<AssignedIssuesResponse> = await githubQuery<AssignedIssuesResponse>(
             ASSIGNED_ISSUES_QUERY,
-            cursor ? { after: cursor } : undefined,
+            { queryString, ...(cursor ? { after: cursor } : {}) },
           );
         updateRateLimit(result.rateLimitRemaining, result.rateLimitReset);
         allIssues.push(...result.data.search.nodes);

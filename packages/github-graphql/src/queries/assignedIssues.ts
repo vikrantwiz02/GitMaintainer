@@ -1,5 +1,12 @@
+export function buildAssignedQuery(): string {
+  const ninetyDaysAgo = new Date();
+  ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
+  const dateStr = ninetyDaysAgo.toISOString().split('T')[0];
+  return `is:issue assignee:@me updated:>${dateStr} sort:updated-desc`;
+}
+
 export const ASSIGNED_ISSUES_QUERY = /* GraphQL */ `
-  query AssignedIssues($after: String) {
+  query AssignedIssues($queryString: String!, $after: String) {
     viewer {
       login
       avatarUrl
@@ -10,7 +17,7 @@ export const ASSIGNED_ISSUES_QUERY = /* GraphQL */ `
       url
     }
     search(
-      query: "is:open is:issue assignee:@me"
+      query: $queryString
       type: ISSUE
       first: 100
       after: $after

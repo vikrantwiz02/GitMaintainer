@@ -33,10 +33,11 @@ export function computeStatus(
   viewerLogin: string,
   isAssigned: boolean,
 ): ContributionStatus {
-  if (issue.state === 'CLOSED') return 'CLOSED';
-
+  // Check merged PR before closed: a closed issue whose PR merged belongs in Done, not Closed
   const mergedPR = issue.linkedPRs.find((pr) => pr.merged);
   if (mergedPR) return 'APPROVED_MERGED';
+
+  if (issue.state === 'CLOSED') return 'CLOSED';
 
   const openPRs = issue.linkedPRs.filter((pr) => pr.state === 'OPEN' && !pr.merged);
   const livePRs = openPRs.filter((pr) => !pr.isDraft);
