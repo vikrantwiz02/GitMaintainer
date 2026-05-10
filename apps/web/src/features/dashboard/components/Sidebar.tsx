@@ -14,7 +14,8 @@ const STATUS_GROUPS = [
 interface SidebarProps {
   items: DashboardItem[];
   filters: FilterState;
-  setFilter: (key: keyof FilterState, value: string) => void;
+  selectGroup: (groupId: string) => void;
+  selectRepo: (repoName: string) => void;
   clearFilters: () => void;
   rateLimit: RateLimitState;
   assignedCount: number;
@@ -69,7 +70,8 @@ function NavItem({ icon, label, count, active, expanded, pulse = false, onClick 
 export function Sidebar({
   items,
   filters,
-  setFilter,
+  selectGroup,
+  selectRepo,
   clearFilters,
   rateLimit,
   assignedCount,
@@ -149,10 +151,7 @@ export function Sidebar({
               active={filters.group === g.id && !filters.repo}
               expanded={expanded}
               pulse={g.pulse}
-              onClick={() => {
-                setFilter('group', g.id);
-                setFilter('repo', '');
-              }}
+              onClick={() => selectGroup(g.id)}
             />
           );
         })}
@@ -173,10 +172,7 @@ export function Sidebar({
               <button
                 key={name}
                 title={name}
-                onClick={() => {
-                  setFilter('repo', name);
-                  setFilter('group', '');
-                }}
+                onClick={() => selectRepo(name)}
                 className={cn(
                   'w-full flex items-center gap-1 px-2.5 py-1.5 rounded-md text-sm transition-colors',
                   active

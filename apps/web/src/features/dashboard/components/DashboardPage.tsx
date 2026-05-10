@@ -36,7 +36,7 @@ export function DashboardPage() {
   const { theme, toggle: toggleTheme } = useTheme();
   const { data: user } = useUser();
   const { logout } = useAuth();
-  const { filters, setFilter, clearFilters, hasActiveFilters } = useFilters();
+  const { filters, setFilter, selectGroup, selectRepo, clearFilters, hasActiveFilters } = useFilters();
   const {
     items,
     isLoading,
@@ -148,7 +148,8 @@ export function DashboardPage() {
         <Sidebar
           items={items}
           filters={filters}
-          setFilter={setFilter}
+          selectGroup={selectGroup}
+          selectRepo={selectRepo}
           clearFilters={clearFilters}
           rateLimit={rateLimit}
           assignedCount={assignedCount}
