@@ -12,11 +12,10 @@ const envSchema = z.object({
 function loadConfig() {
   const result = envSchema.safeParse(process.env);
   if (!result.success) {
-    console.error('Invalid environment variables:');
-    result.error.issues.forEach((issue) => {
-      console.error(`  ${issue.path.join('.')}: ${issue.message}`);
-    });
-    process.exit(1);
+    const messages = result.error.issues
+      .map((i) => `  ${i.path.join('.')}: ${i.message}`)
+      .join('\n');
+    throw new Error(`Invalid environment variables:\n${messages}`);
   }
   return result.data;
 }
