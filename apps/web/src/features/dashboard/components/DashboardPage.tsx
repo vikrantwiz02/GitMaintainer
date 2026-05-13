@@ -7,6 +7,7 @@ import { Sidebar } from './Sidebar';
 import { RateLimitBar } from './RateLimitBar';
 import { RefreshButton } from './RefreshButton';
 import { DashboardSkeleton } from '@/shared/components/Skeleton';
+import { Footer } from '@/shared/components/Footer';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
 import { KeyboardHelp } from '@/shared/components/KeyboardHelp';
 import { useKeyboard } from '@/shared/hooks/useKeyboard';
@@ -222,6 +223,8 @@ export function DashboardPage() {
               </ErrorBoundary>
             )}
           </div>
+
+          <Footer />
         </main>
       </div>
 
