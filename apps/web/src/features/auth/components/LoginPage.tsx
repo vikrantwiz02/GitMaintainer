@@ -90,7 +90,7 @@ export function LoginPage() {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com"
+              href="https://github.com/vikrantwiz02"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:flex items-center gap-1.5 text-sm text-gray-400 hover:text-white transition-colors"
