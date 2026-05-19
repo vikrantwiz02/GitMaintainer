@@ -96,7 +96,7 @@ export function LoginPage() {
               className="hidden sm:flex items-center gap-1.5 text-sm text-gray-400 hover:text-white transition-colors"
             >
               <GitHubIcon />
-              <span>GitHub</span>
+              <span>vikrantwiz02</span>
             </a>
             <button
               onClick={login}
@@ -360,13 +360,19 @@ export function LoginPage() {
       </section>
 
       {/* ── FOOTER ────────────────────────────────────────────────────────── */}
-      <footer className="border-t border-white/5 py-10 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3 text-sm text-gray-700">
-            <span className="font-bold text-gray-500">⚡ GitMaintainer</span>
-            <span>—</span>
-            <span>Priority Inbox for GitHub contributors</span>
-          </div>
+      <footer className="border-t border-white/5 py-8 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-sm text-gray-700">
+            Built by{' '}
+            <a
+              href="https://github.com/vikrantwiz02"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-500 hover:text-white underline underline-offset-2 decoration-gray-700 transition-colors"
+            >
+              Vikrant Kumar
+            </a>
+          </p>
           <div className="flex items-center gap-4 text-xs text-gray-700">
             <span>Free forever</span>
             <span>·</span>
@@ -374,7 +380,7 @@ export function LoginPage() {
             <span>·</span>
             <span>No database</span>
             <span>·</span>
-            <span>Open source</span>
+            <span>© {new Date().getFullYear()} GitMaintainer</span>
           </div>
         </div>
       </footer>

@@ -158,7 +158,7 @@ export function DashboardPage() {
         />
 
         {/* Main content */}
-        <main className="flex-1 min-w-0 overflow-y-auto">
+        <main className="flex-1 min-w-0 overflow-y-auto flex flex-col">
 
           {/* Rate limit warning banner */}
           {rateLimit.isLimited && rateLimit.resetAt && (
@@ -171,8 +171,8 @@ export function DashboardPage() {
             </div>
           )}
 
-          {/* Content area */}
-          <div className="px-6 py-4">
+          {/* Content area — flex-1 so footer is pushed to viewport bottom */}
+          <div className="flex-1 px-6 py-4">
 
             {/* Toolbar row: item count + clear filters */}
             <div className="flex items-center justify-between mb-4 min-h-[24px]">
