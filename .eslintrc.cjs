@@ -20,5 +20,5 @@ module.exports = {
     'react/react-in-jsx-scope': 'off',
     'react/prop-types': 'off',
   },
-  ignorePatterns: ['dist/', 'node_modules/', '*.cjs', '*.config.ts', 'playwright.config.ts'],
+  ignorePatterns: ['dist/', 'node_modules/', '*.cjs', '*.config.ts', 'playwright.config.ts', 'vitest.workspace.ts', 'apps/web/api/'],
 };
