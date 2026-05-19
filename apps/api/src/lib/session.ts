@@ -36,7 +36,7 @@ function base64ToBuffer(b64: string): ArrayBuffer {
 export async function signSession(payload: SessionPayload, secret: string): Promise<string> {
   const data = btoa(JSON.stringify(payload));
   const key = await getKey(secret);
-  const dataBuffer = encoder.encode(data).buffer.slice(0) as ArrayBuffer;
+  const dataBuffer = encoder.encode(data).buffer.slice(0);
   const sigBuffer = await crypto.subtle.sign('HMAC', key, dataBuffer);
   const sig = bufferToBase64(sigBuffer);
   return `${data}.${sig}`;
@@ -48,7 +48,7 @@ export async function verifySession(cookie: string, secret: string): Promise<Ses
   const data = cookie.slice(0, dotIndex);
   const sig = cookie.slice(dotIndex + 1);
   const key = await getKey(secret);
-  const dataBuffer = encoder.encode(data).buffer.slice(0) as ArrayBuffer;
+  const dataBuffer = encoder.encode(data).buffer.slice(0);
   const sigBuffer = base64ToBuffer(sig);
   const valid = await crypto.subtle.verify('HMAC', key, sigBuffer, dataBuffer);
   if (!valid) throw new Error('Invalid session signature');

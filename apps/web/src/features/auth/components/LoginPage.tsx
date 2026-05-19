@@ -154,7 +154,7 @@ export function LoginPage() {
                   className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-white text-gray-900 px-7 py-3.5 text-sm font-bold hover:bg-gray-100 transition-all shadow-xl shadow-white/5 active:scale-[.98]"
                 >
                   <GitHubIcon className="w-4 h-4" />
-                  Get started — it's free
+                  Get started — it&apos;s free
                 </button>
               </div>
 
@@ -350,7 +350,7 @@ export function LoginPage() {
               className="inline-flex items-center gap-2.5 rounded-xl bg-white text-gray-900 px-8 py-4 text-sm font-bold hover:bg-gray-100 transition-all shadow-2xl shadow-white/5 active:scale-[.98]"
             >
               <GitHubIcon className="w-5 h-5" />
-              Sign in with GitHub — it's free
+              Sign in with GitHub — it&apos;s free
             </button>
           </div>
           <p className="mt-4 text-xs text-gray-700">

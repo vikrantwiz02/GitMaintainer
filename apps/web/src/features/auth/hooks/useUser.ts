@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import type { AuthUser } from '@gitm/types';
 
-const API_URL = import.meta.env['VITE_API_URL'] ?? '';
+const API_URL = (import.meta.env['VITE_API_URL'] as string | undefined) ?? '';
 
 export function useUser() {
   return useQuery({

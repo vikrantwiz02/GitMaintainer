@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ASSIGNED_ISSUES_QUERY, buildAssignedQuery, WATCHED_ISSUES_QUERY, buildWatchedQuery } from '@gitm/github-graphql';
 import type { AssignedIssuesResponse, WatchedIssuesResponse } from '@gitm/github-graphql';
-import type { GitHubIssue, GitHubPR, RateLimit } from '@gitm/types';
+import type { GitHubIssue, GitHubPR } from '@gitm/types';
 import { STATUS_PRIORITY, STATUS_GROUPS } from '@gitm/types';
 import { useUser } from '@/features/auth/hooks/useUser';
 import { githubQuery, GitHubError, type GraphQLResponse } from '@/features/github/hooks/useGitHubQuery';

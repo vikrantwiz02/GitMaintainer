@@ -49,6 +49,6 @@ graphqlRoute.post('/', async (c) => {
     if (value) c.header(header, value);
   }
 
-  const data = await response.json();
+  const data = await response.json() as unknown;
   return c.json(data, response.status as Parameters<typeof c.json>[1]);
 });
