@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">GitMaintainer — Priority Inbox for GitHub contributors</title>
+  <desc id="desc">A dashboard that ranks every issue and pull request by what needs attention next.</desc>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#818cf8"/><stop offset="0.55" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(960 150) rotate(140) scale(390 300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4f46e5" stop-opacity="0.3"/><stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect x="1" y="1" width="1198" height="358" rx="24" fill="#09090b" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="1" y="1" width="1198" height="358" rx="24" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="358" rx="24" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="4" rx="2" fill="url(#accent)"/>
+
+  <g transform="translate(62 44)" font-family="Arial, sans-serif">
+    <rect width="242" height="29" rx="14.5" fill="#818cf8" fill-opacity="0.1" stroke="#818cf8" stroke-opacity="0.28"/>
+    <circle cx="16" cy="14.5" r="4.5" fill="#34d399"/>
+    <text x="29" y="19" fill="#c7d2fe" font-size="11" font-weight="700" letter-spacing="1.35">PRIORITY INBOX FOR GITHUB</text>
+    <text x="0" y="106" fill="#ffffff" font-size="54" font-weight="900" letter-spacing="-1">GitMaintainer</text>
+    <text x="0" y="148" fill="#d4d4d8" font-size="20" font-weight="700">Know exactly what needs your attention next.</text>
+    <text x="0" y="180" fill="#8b8b97" font-size="15">Issues and pull requests, ranked by urgency—not notification time.</text>
+
+    <g transform="translate(0 218)" font-size="10" font-weight="700" letter-spacing="0.8">
+      <rect width="134" height="34" rx="9" fill="#ffffff" fill-opacity="0.045" stroke="#818cf8" stroke-opacity="0.28"/>
+      <text x="14" y="14" fill="#838391" font-size="8">PRIORITY ENGINE</text><text x="14" y="27" fill="#ffffff" font-size="12">11 typed states</text>
+      <rect x="147" width="134" height="34" rx="9" fill="#ffffff" fill-opacity="0.045" stroke="#38bdf8" stroke-opacity="0.28"/>
+      <text x="161" y="14" fill="#838391" font-size="8">AUTO REFRESH</text><text x="161" y="27" fill="#ffffff" font-size="12">Every 5 minutes</text>
+      <rect x="294" width="134" height="34" rx="9" fill="#ffffff" fill-opacity="0.045" stroke="#34d399" stroke-opacity="0.28"/>
+      <text x="308" y="14" fill="#838391" font-size="8">STATUS ENGINE</text><text x="308" y="27" fill="#ffffff" font-size="12">20 unit scenarios</text>
+    </g>
+  </g>
+
+  <g transform="translate(728 45)" font-family="Arial, sans-serif">
+    <rect width="411" height="270" rx="17" fill="#111114" stroke="#ffffff" stroke-opacity="0.12"/>
+    <rect width="411" height="41" rx="17" fill="#18181b"/>
+    <path d="M0 41H411" stroke="#ffffff" stroke-opacity="0.08"/>
+    <circle cx="20" cy="20.5" r="4" fill="#ef4444"/><circle cx="34" cy="20.5" r="4" fill="#f59e0b"/><circle cx="48" cy="20.5" r="4" fill="#22c55e"/>
+    <text x="72" y="25" fill="#d4d4d8" font-size="12" font-weight="700">⚡ GitMaintainer</text>
+    <rect x="278" y="12" width="112" height="18" rx="6" fill="#ffffff" fill-opacity="0.05"/>
+    <text x="291" y="24" fill="#71717a" font-size="8">SEARCH ISSUES…</text>
+
+    <rect x="14" y="56" width="104" height="197" rx="9" fill="#0d0d10" stroke="#ffffff" stroke-opacity="0.06"/>
+    <text x="27" y="76" fill="#71717a" font-size="8" font-weight="700" letter-spacing="1">INBOX</text>
+    <g font-size="9" font-weight="700"><text x="27" y="98" fill="#f87171">●  Urgent       2</text><text x="27" y="120" fill="#60a5fa">●  In progress  4</text><text x="27" y="142" fill="#fbbf24">●  Waiting      3</text><text x="27" y="164" fill="#a78bfa">●  Done         8</text><text x="27" y="186" fill="#38bdf8">●  Watching     5</text></g>
+    <path d="M24 202H108" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="27" y="219" fill="#71717a" font-size="8" font-weight="700" letter-spacing="1">REPOS</text>
+    <text x="27" y="238" fill="#a1a1aa" font-size="8">medic/cht-core</text>
+
+    <text x="137" y="69" fill="#71717a" font-size="8">9 ITEMS · PRIORITY ORDER</text>
+    <g transform="translate(134 80)">
+      <rect width="262" height="45" rx="8" fill="#18181b" stroke="#ef4444" stroke-opacity="0.3"/><rect width="3" height="45" rx="1.5" fill="#ef4444"/>
+      <text x="14" y="16" fill="#f87171" font-size="7" font-weight="700">FIX REQUESTED</text><text x="14" y="30" fill="#e4e4e7" font-size="9" font-weight="700">Update validation after review</text><text x="14" y="40" fill="#71717a" font-size="7">org/platform  #142</text>
+    </g>
+    <g transform="translate(134 133)">
+      <rect width="262" height="45" rx="8" fill="#18181b" stroke="#60a5fa" stroke-opacity="0.25"/><rect width="3" height="45" rx="1.5" fill="#60a5fa"/>
+      <text x="14" y="16" fill="#60a5fa" font-size="7" font-weight="700">IN REVIEW</text><text x="14" y="30" fill="#e4e4e7" font-size="9" font-weight="700">Add resumable allocation flow</text><text x="14" y="40" fill="#71717a" font-size="7">org/app  #299</text>
+    </g>
+    <g transform="translate(134 186)">
+      <rect width="262" height="45" rx="8" fill="#18181b" stroke="#fbbf24" stroke-opacity="0.2"/><rect width="3" height="45" rx="1.5" fill="#fbbf24"/>
+      <text x="14" y="16" fill="#fbbf24" font-size="7" font-weight="700">WAITING</text><text x="14" y="30" fill="#e4e4e7" font-size="9" font-weight="700">UI extension support</text><text x="14" y="40" fill="#71717a" font-size="7">org/core  #10921</text>
+    </g>
+  </g>
+</svg>
