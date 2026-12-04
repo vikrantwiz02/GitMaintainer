@@ -1,5 +1,6 @@
 export type ContributionStatus =
   | 'URGENT_FIX_REQUESTED'
+  | 'REVIEW_REQUESTED'
   | 'ACTION_NEEDED'
   | 'IN_REVIEW'
   | 'APPROVED_READY_TO_MERGE'
@@ -13,20 +14,22 @@ export type ContributionStatus =
 
 export const STATUS_PRIORITY: Record<ContributionStatus, number> = {
   URGENT_FIX_REQUESTED: 0,
-  ACTION_NEEDED: 1,
-  IN_REVIEW: 2,
-  APPROVED_READY_TO_MERGE: 3,
-  NEEDS_PR: 4,
-  DRAFT_IN_PROGRESS: 5,
-  WAITING_FOR_FEEDBACK: 6,
-  APPROVED_MERGED: 7,
-  WATCHING: 8,
-  WATCHING_STALE: 9,
-  CLOSED: 10,
+  REVIEW_REQUESTED: 1,
+  ACTION_NEEDED: 2,
+  IN_REVIEW: 3,
+  APPROVED_READY_TO_MERGE: 4,
+  NEEDS_PR: 5,
+  DRAFT_IN_PROGRESS: 6,
+  WAITING_FOR_FEEDBACK: 7,
+  APPROVED_MERGED: 8,
+  WATCHING: 9,
+  WATCHING_STALE: 10,
+  CLOSED: 11,
 };
 
 export const STATUS_LABELS: Record<ContributionStatus, string> = {
   URGENT_FIX_REQUESTED: 'Fix Requested',
+  REVIEW_REQUESTED: 'Review Requested',
   ACTION_NEEDED: 'Action Needed',
   IN_REVIEW: 'In Review',
   APPROVED_READY_TO_MERGE: 'Ready to Merge',
@@ -43,6 +46,7 @@ export type StatusGroup = 'urgent' | 'in_progress' | 'waiting' | 'done' | 'watch
 
 export const STATUS_GROUPS: Record<ContributionStatus, StatusGroup> = {
   URGENT_FIX_REQUESTED: 'urgent',
+  REVIEW_REQUESTED: 'urgent',
   ACTION_NEEDED: 'urgent',
   IN_REVIEW: 'in_progress',
   APPROVED_READY_TO_MERGE: 'in_progress',

@@ -4,6 +4,7 @@ import { cn } from '@/shared/utils/cn';
 
 const STATUS_STYLES: Record<ContributionStatus, string> = {
   URGENT_FIX_REQUESTED:    'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 ring-1 ring-red-200 dark:ring-red-900',
+  REVIEW_REQUESTED:        'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 ring-1 ring-orange-200 dark:ring-orange-900',
   ACTION_NEEDED:           'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 ring-1 ring-amber-200 dark:ring-amber-900',
   IN_REVIEW:               'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 ring-1 ring-blue-200 dark:ring-blue-900',
   APPROVED_READY_TO_MERGE: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 ring-1 ring-green-200 dark:ring-green-900',
@@ -18,6 +19,7 @@ const STATUS_STYLES: Record<ContributionStatus, string> = {
 
 const STATUS_DOTS: Record<ContributionStatus, string> = {
   URGENT_FIX_REQUESTED:    'bg-red-500 animate-pulse',
+  REVIEW_REQUESTED:        'bg-orange-500 animate-pulse',
   ACTION_NEEDED:           'bg-amber-500 animate-pulse',
   IN_REVIEW:               'bg-blue-500',
   APPROVED_READY_TO_MERGE: 'bg-green-500',

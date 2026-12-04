@@ -27,11 +27,11 @@
 
     <g transform="translate(0 218)" font-size="10" font-weight="700" letter-spacing="0.8">
       <rect width="134" height="34" rx="9" fill="#ffffff" fill-opacity="0.045" stroke="#818cf8" stroke-opacity="0.28"/>
-      <text x="14" y="14" fill="#838391" font-size="8">PRIORITY ENGINE</text><text x="14" y="27" fill="#ffffff" font-size="12">11 typed states</text>
+      <text x="14" y="14" fill="#838391" font-size="8">PRIORITY ENGINE</text><text x="14" y="27" fill="#ffffff" font-size="12">12 typed states</text>
       <rect x="147" width="134" height="34" rx="9" fill="#ffffff" fill-opacity="0.045" stroke="#38bdf8" stroke-opacity="0.28"/>
       <text x="161" y="14" fill="#838391" font-size="8">AUTO REFRESH</text><text x="161" y="27" fill="#ffffff" font-size="12">Every 5 minutes</text>
       <rect x="294" width="134" height="34" rx="9" fill="#ffffff" fill-opacity="0.045" stroke="#34d399" stroke-opacity="0.28"/>
-      <text x="308" y="14" fill="#838391" font-size="8">STATUS ENGINE</text><text x="308" y="27" fill="#ffffff" font-size="12">20 unit scenarios</text>
+      <text x="308" y="14" fill="#838391" font-size="8">STATUS ENGINE</text><text x="308" y="27" fill="#ffffff" font-size="12">40 unit scenarios</text>
     </g>
   </g>
 

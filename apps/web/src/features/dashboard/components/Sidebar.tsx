@@ -20,6 +20,7 @@ interface SidebarProps {
   rateLimit: RateLimitState;
   assignedCount: number;
   watchedCount: number;
+  prCount: number;
 }
 
 interface NavItemProps {
@@ -76,6 +77,7 @@ export function Sidebar({
   rateLimit,
   assignedCount,
   watchedCount,
+  prCount,
 }: SidebarProps) {
   const [expanded, setExpanded] = useState(true);
 
@@ -207,6 +209,8 @@ export function Sidebar({
           {/* Counts */}
           <div className="flex items-center justify-between text-[10px] text-gray-400 dark:text-gray-600">
             <span>{assignedCount} assigned</span>
+            <span>·</span>
+            <span>{prCount} PRs</span>
             <span>·</span>
             <span>{watchedCount} watching</span>
           </div>
