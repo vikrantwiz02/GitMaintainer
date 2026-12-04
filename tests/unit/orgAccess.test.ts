@@ -23,6 +23,24 @@ describe('findBlockedOrgs', () => {
     expect(findBlockedOrgs(data, errors)).toEqual(['blocked-org']);
   });
 
+  it('names a SAML-blocked organization even though GitHub nulls its node', () => {
+    // repositories is non-null, so the error nulls the whole organization node.
+    const realShape = {
+      viewer: {
+        orgLogins: { nodes: [{ login: 'open-org' }, { login: 'blocked-org' }, { login: 'sso-org' }] },
+        organizations: { nodes: [{ login: 'open-org' }, { login: 'blocked-org' }, null] },
+      },
+    };
+    const errors = [
+      {
+        type: 'FORBIDDEN',
+        message: 'Resource protected by organization SAML enforcement.',
+        path: ['viewer', 'organizations', 'nodes', 2, 'repositories'],
+      },
+    ];
+    expect(findBlockedOrgs(realShape, errors)).toEqual(['sso-org']);
+  });
+
   it('falls back to the organization at the error path (e.g. SAML SSO)', () => {
     const errors = [
       {

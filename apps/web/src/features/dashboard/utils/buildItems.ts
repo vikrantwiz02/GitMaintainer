@@ -69,6 +69,15 @@ function toItem(
   };
 }
 
+function closesAssignedIssue(
+  pr: PullRequestSearchNode,
+  assignedIssuesByPR: Map<string, number[]>,
+): boolean {
+  const issueNumbers = assignedIssuesByPR.get(pr.id);
+  if (!issueNumbers) return false;
+  return pr.closingIssuesReferences.nodes.some((ref) => issueNumbers.includes(ref.number));
+}
+
 export interface BuildItemsInput {
   viewerLogin: string;
   assignedIssues: GitHubIssue[];
@@ -79,20 +88,25 @@ export interface BuildItemsInput {
 
 /**
  * Merges every source into one priority-sorted inbox. Each issue or PR appears
- * once: watched issues you're assigned to, and your PRs already linked to an
- * assigned issue (whose row takes its status from that PR), are skipped.
+ * once: watched issues you're assigned to are skipped, and so are your own PRs
+ * that close an assigned issue, since that issue's row already tracks them.
+ * PRs that merely mention an assigned issue, and every review request, keep
+ * their own row.
  */
 export function buildDashboardItems(input: BuildItemsInput): DashboardItem[] {
   const { viewerLogin } = input;
   const items: DashboardItem[] = [];
   const seen = new Set<string>();
-  const linkedToAssigned = new Set<string>();
+  // PR id -> numbers of the assigned issues it is cross-referenced from
+  const assignedIssuesByPR = new Map<string, number[]>();
 
   for (const issue of input.assignedIssues) {
     if (seen.has(issue.id)) continue;
     seen.add(issue.id);
     const linkedPRs = extractLinkedPRs(issue);
-    for (const pr of linkedPRs) linkedToAssigned.add(pr.id);
+    for (const pr of linkedPRs) {
+      assignedIssuesByPR.set(pr.id, [...(assignedIssuesByPR.get(pr.id) ?? []), issue.number]);
+    }
     items.push(toItem('issue', issue, linkedPRs, computeStatus({ ...issue, linkedPRs }, viewerLogin, true), true));
   }
 
@@ -109,7 +123,8 @@ export function buildDashboardItems(input: BuildItemsInput): DashboardItem[] {
   ];
   for (const [prs, role] of prSources) {
     for (const pr of prs) {
-      if (seen.has(pr.id) || linkedToAssigned.has(pr.id)) continue;
+      if (seen.has(pr.id)) continue;
+      if (role === 'author' && closesAssignedIssue(pr, assignedIssuesByPR)) continue;
       seen.add(pr.id);
       items.push(toItem('pr', prAsRow(pr, role), [], computePRStatus(pr, viewerLogin, role), role === 'author'));
     }

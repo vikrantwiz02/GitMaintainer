@@ -128,16 +128,41 @@ describe('buildDashboardItems', () => {
     expect(item?.issue.assignees.nodes).toEqual([{ login: 'alice', avatarUrl: 'a.png' }]);
   });
 
-  it('skips your PR when it already drives an assigned issue row', () => {
+  it('skips your PR when it closes an assigned issue', () => {
     const issue = makeIssue({
-      timelineItems: { nodes: [{ source: { ...makePR({ id: 'linked' }), author: { login: VIEWER } } }] },
+      number: 1,
+      timelineItems: {
+        nodes: [
+          { source: { ...makePR({ id: 'closer' }), author: { login: VIEWER } } },
+          { source: { ...makePR({ id: 'mentions' }), author: { login: VIEWER } } },
+        ],
+      },
     });
     const items = buildDashboardItems({
       ...empty,
       assignedIssues: [issue],
-      authoredPRs: [makePR({ id: 'linked' }), makePR({ id: 'unlinked' })],
+      authoredPRs: [
+        makePR({ id: 'closer', closingIssuesReferences: { nodes: [{ number: 1 }] } }),
+        makePR({ id: 'mentions' }),
+        makePR({ id: 'unlinked', closingIssuesReferences: { nodes: [{ number: 1 }] } }),
+      ],
     });
-    expect(items.map((i) => i.issue.id).sort()).toEqual(['issue-1', 'unlinked']);
+    expect(items.map((i) => i.issue.id).sort()).toEqual(['issue-1', 'mentions', 'unlinked']);
+  });
+
+  it('always keeps a review request, even when it closes an assigned issue', () => {
+    const issue = makeIssue({
+      number: 1,
+      timelineItems: { nodes: [{ source: { ...makePR({ id: 'theirs' }), author: { login: 'alice' } } }] },
+    });
+    const items = buildDashboardItems({
+      ...empty,
+      assignedIssues: [issue],
+      reviewRequestedPRs: [
+        makePR({ id: 'theirs', author: { login: 'alice', avatarUrl: 'a.png' }, closingIssuesReferences: { nodes: [{ number: 1 }] } }),
+      ],
+    });
+    expect(items.find((i) => i.issue.id === 'theirs')?.computedStatus).toBe('REVIEW_REQUESTED');
   });
 
   it('lists a watched issue you are also assigned to only once', () => {

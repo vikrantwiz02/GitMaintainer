@@ -13,7 +13,7 @@ export const PULL_REQUESTS_QUERY = /* GraphQL */ `
     search(
       query: $queryString
       type: ISSUE
-      first: 50
+      first: 100
       after: $after
     ) {
       pageInfo {

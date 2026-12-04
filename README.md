@@ -34,7 +34,7 @@ GitMaintainer answers that with a deterministic status engine and a priority-ord
 | **Watching** | A discussion you joined is active, or has gone stale for 14+ days |
 | **Closed** | The underlying issue is closed without a merged linked pull request |
 
-The engine models **12 typed states**, assigns each a stable priority, then groups the final inbox into six human-readable queues. Its edge cases are covered by **40 focused unit scenarios**, including dismissed reviews, conflicting reviewer states, draft/live PR coexistence, merged PR precedence, and stale discussions.
+The engine models **12 typed states**, assigns each a stable priority, then groups the final inbox into six human-readable queues. Its edge cases are covered by **42 focused unit scenarios**, including dismissed reviews, conflicting reviewer states, draft/live PR coexistence, merged PR precedence, and stale discussions.
 
 ## Product highlights
 
