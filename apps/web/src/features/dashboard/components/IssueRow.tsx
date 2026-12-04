@@ -19,7 +19,7 @@ const GROUP_ACCENT: Record<string, string> = {
 };
 
 export function IssueRow({ item }: IssueRowProps) {
-  const { issue, linkedPRs, computedStatus, statusGroup } = item;
+  const { kind, issue, linkedPRs, computedStatus, statusGroup } = item;
   const titleStr = issue.title.length > 90 ? issue.title.slice(0, 90) + '…' : issue.title;
   const labels = issue.labels?.nodes ?? [];
   const assignees = issue.assignees?.nodes ?? [];
@@ -51,15 +51,25 @@ export function IssueRow({ item }: IssueRowProps) {
 
       {/* Title + labels — fills remaining space */}
       <div className="flex-1 min-w-0 pt-px">
-        <a
-          href={issue.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={issue.title}
-          className="text-sm text-gray-800 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors line-clamp-1 font-medium"
-        >
-          {titleStr}
-        </a>
+        <div className="flex items-center gap-1.5 min-w-0">
+          {kind === 'pr' && (
+            <span
+              title="Pull request"
+              className="flex-shrink-0 px-1 rounded text-[10px] font-mono font-semibold leading-tight bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400"
+            >
+              PR
+            </span>
+          )}
+          <a
+            href={issue.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={issue.title}
+            className="min-w-0 text-sm text-gray-800 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors line-clamp-1 font-medium"
+          >
+            {titleStr}
+          </a>
+        </div>
         {labels.length > 0 && (
           <div className="flex gap-1 mt-1.5 flex-wrap">
             {labels.slice(0, 5).map((label) => (

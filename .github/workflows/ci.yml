@@ -60,15 +60,3 @@ jobs:
         run: pnpm --filter @gitm/web build
         env:
           VITE_API_URL: ''   # empty = same-origin proxy via vercel.json rewrites
-
-      # ── Upload build artifacts for the deploy job ─────────────────────────
-
-      - name: Upload dist artifacts
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-${{ github.sha }}
-          path: |
-            apps/api/dist
-            apps/web/dist
-          retention-days: 1

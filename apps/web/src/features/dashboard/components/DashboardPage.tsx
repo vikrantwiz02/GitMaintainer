@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
 import { useContributions } from '../hooks/useContributions';
+import { useOrgAccess } from '../hooks/useOrgAccess';
 import { useFilters } from '../hooks/useFilters';
 import { PriorityInbox } from './PriorityInbox';
 import { Sidebar } from './Sidebar';
 import { RateLimitBar } from './RateLimitBar';
 import { RefreshButton } from './RefreshButton';
+import { OrgAccessBanner } from './OrgAccessBanner';
 import { DashboardSkeleton } from '@/shared/components/Skeleton';
 import { Footer } from '@/shared/components/Footer';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary';
@@ -46,7 +48,9 @@ export function DashboardPage() {
     refetch,
     assignedCount,
     watchedCount,
+    prCount,
   } = useContributions();
+  const { blockedOrgs } = useOrgAccess();
 
   const isRefreshing = isLoading && items.length > 0;
 
@@ -95,7 +99,7 @@ export function DashboardPage() {
             </svg>
             <input
               type="search"
-              placeholder="Search issues…"
+              placeholder="Search issues and PRs…"
               value={filters.query}
               onChange={(e) => setFilter('query', e.target.value)}
               className="w-full pl-8 pr-3 py-1.5 text-sm rounded-md border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow"
@@ -155,6 +159,7 @@ export function DashboardPage() {
           rateLimit={rateLimit}
           assignedCount={assignedCount}
           watchedCount={watchedCount}
+          prCount={prCount}
         />
 
         {/* Main content */}
@@ -170,6 +175,8 @@ export function DashboardPage() {
               </span>
             </div>
           )}
+
+          <OrgAccessBanner orgs={blockedOrgs} />
 
           {/* Content area — flex-1 so footer is pushed to viewport bottom */}
           <div className="flex-1 px-6 py-4">

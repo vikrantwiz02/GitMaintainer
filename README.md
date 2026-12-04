@@ -11,7 +11,7 @@
 
 GitHub notifications tell you what happened. **GitMaintainer tells you what to do next.**
 
-It combines assigned issues, watched discussions, linked pull requests, review state, comments, and staleness into one ranked inbox. Changes requested rise above work in review; work in review rises above items waiting on someone else. No manual labels or duplicate project board required.
+It combines assigned issues, your open pull requests, review requests, watched discussions, linked pull requests, review state, comments, and staleness into one ranked inbox. Changes requested rise above work in review; work in review rises above items waiting on someone else. No manual labels or duplicate project board required.
 
 **[Open the live app →](https://git-maintainer-web.vercel.app)**
 
@@ -27,21 +27,22 @@ GitMaintainer answers that with a deterministic status engine and a priority-ord
 
 | Group | Signals |
 |---|---|
-| **Urgent** | A reviewer requested changes, or a maintainer comment needs a response |
+| **Urgent** | A reviewer requested changes, someone requested your review, or a maintainer comment needs a response |
 | **In progress** | A pull request is in review, ready to merge, still a draft, or has not been opened yet |
 | **Waiting** | The latest response means the next move belongs to someone else |
 | **Done** | A linked pull request was merged |
 | **Watching** | A discussion you joined is active, or has gone stale for 14+ days |
 | **Closed** | The underlying issue is closed without a merged linked pull request |
 
-The engine models **11 typed states**, assigns each a stable priority, then groups the final inbox into six human-readable queues. Its edge cases are covered by **20 focused unit scenarios**, including dismissed reviews, conflicting reviewer states, draft/live PR coexistence, merged PR precedence, and stale discussions.
+The engine models **12 typed states**, assigns each a stable priority, then groups the final inbox into six human-readable queues. Its edge cases are covered by **42 focused unit scenarios**, including dismissed reviews, conflicting reviewer states, draft/live PR coexistence, merged PR precedence, and stale discussions.
 
 ## Product highlights
 
-- **Cross-repository priority inbox** for assigned and watched issues
+- **Cross-repository priority inbox** for assigned issues, your open pull requests, review requests, and watched issues
 - **Automatic issue ↔ pull-request linking** through GitHub timeline cross-references
 - **Repository, status, and title filters** with URL-synced state
 - **Five-minute background refresh** with pagination and deduplication
+- **Organization access warning** when an organization hides its private repositories from the app
 - **Rate-limit awareness** that pauses refresh before the GitHub quota is exhausted
 - **Signed, HttpOnly sessions**; access tokens are never exposed to client JavaScript
 - **Keyboard workflow:** `R` refreshes, `D` toggles theme, `?` opens shortcut help
@@ -53,9 +54,9 @@ The engine models **11 typed states**, assigns each a stable priority, then grou
 flowchart LR
     B[React PWA] -->|signed session cookie| A[Hono API]
     A -->|OAuth token, server-side| G[GitHub GraphQL API]
-    G --> Q[Assigned + watched issues]
+    G --> Q[Assigned + watched issues, your PRs, review requests]
     Q --> L[Linked PRs, reviews, comments]
-    L --> E[11-state priority engine]
+    L --> E[12-state priority engine]
     E --> I[Ranked contributor inbox]
 ```
 
@@ -68,7 +69,7 @@ The monorepo keeps queries, domain types, UI, and API boundaries explicit:
 | Data | GitHub GraphQL search, cursor pagination, timeline cross-references |
 | Shared packages | Typed GraphQL responses, contribution states, status groups |
 | Quality | Vitest, ESLint, TypeScript project checks, GitHub Actions |
-| Delivery | Vercel web/API deployments, preview workflow, PWA manifest |
+| Delivery | Vercel Git integration for web/API production and preview deployments, PWA manifest |
 
 ## Security model
 
@@ -80,6 +81,10 @@ The monorepo keeps queries, domain types, UI, and API boundaries explicit:
 - Product behavior is read-only: the interface only queries contribution data.
 
 > The classic GitHub OAuth `repo` scope is requested so private-repository contributions can appear. Use a dedicated test account if you are evaluating the app with sensitive private repositories.
+
+### Missing work from an organization?
+
+Organizations can block third-party OAuth apps until an owner approves them, and organizations with SAML SSO need you to authorize the app. While blocked, GitHub search silently leaves out that organization's private repositories. The dashboard shows a warning naming those organizations; to fix it, open **GitHub → Settings → Applications → Authorized OAuth Apps → GitMaintainer** and request access (or authorize SSO) for each one.
 
 ## Run locally
 
@@ -130,7 +135,7 @@ Open `http://localhost:5173`.
 ```bash
 pnpm typecheck       # TypeScript project checks across the workspace
 pnpm lint            # ESLint with zero warnings allowed
-pnpm test            # Vitest status-engine scenarios
+pnpm test            # Vitest status-engine, inbox and org-access scenarios
 pnpm build           # Production builds for every package and app
 ```
 
@@ -146,8 +151,8 @@ GitMaintainer/
 ├── packages/
 │   ├── github-graphql/         Queries and response contracts
 │   └── types/                  Shared domain and status types
-├── tests/unit/                 Priority-engine scenarios
-└── .github/workflows/          CI, preview, and deployment pipelines
+├── tests/unit/                 Priority-engine, inbox and org-access scenarios
+└── .github/workflows/          CI (deployments run through Vercel's Git integration)
 ```
 
 ## Roadmap

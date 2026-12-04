@@ -1,33 +1,52 @@
 import { useState, useCallback } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ASSIGNED_ISSUES_QUERY, buildAssignedQuery, WATCHED_ISSUES_QUERY, buildWatchedQuery } from '@gitm/github-graphql';
-import type { AssignedIssuesResponse, WatchedIssuesResponse } from '@gitm/github-graphql';
-import type { GitHubIssue, GitHubPR } from '@gitm/types';
-import { STATUS_PRIORITY, STATUS_GROUPS } from '@gitm/types';
+import {
+  ASSIGNED_ISSUES_QUERY,
+  buildAssignedQuery,
+  WATCHED_ISSUES_QUERY,
+  buildWatchedQuery,
+  PULL_REQUESTS_QUERY,
+  buildAuthoredPRsQuery,
+  buildReviewRequestedQuery,
+} from '@gitm/github-graphql';
+import type { PullRequestSearchNode, SearchResult } from '@gitm/github-graphql';
+import type { GitHubIssue } from '@gitm/types';
 import { useUser } from '@/features/auth/hooks/useUser';
 import { githubQuery, GitHubError, type GraphQLResponse } from '@/features/github/hooks/useGitHubQuery';
-import { computeStatus } from '@/shared/utils/status';
-import type { DashboardItem, RateLimitState } from '../types';
+import { buildDashboardItems } from '../utils/buildItems';
+import type { RateLimitState } from '../types';
 
-const EMPTY_PR_FIELDS: Pick<
-  GitHubPR,
-  'mergedAt' | 'headRefName' | 'repository' | 'author' | 'reviews' | 'reviewRequests' | 'comments' | 'closingIssuesReferences'
-> = {
-  mergedAt: null,
-  headRefName: '',
-  repository: { nameWithOwner: '', url: '' },
-  author: { login: '' },
-  reviews: { nodes: [] },
-  reviewRequests: { nodes: [] },
-  comments: { nodes: [] },
-  closingIssuesReferences: { nodes: [] },
-};
+const REFRESH_MS = 5 * 60 * 1000;
 
-function extractLinkedPRs(issue: GitHubIssue): GitHubPR[] {
-  return (issue.timelineItems?.nodes ?? [])
-    .map((node) => node.source)
-    .filter((source): source is GitHubPR => !!source && 'number' in source)
-    .map((source) => ({ ...EMPTY_PR_FIELDS, ...source }));
+/** GitHub search never returns more than 1,000 results, so stop there. */
+const MAX_RESULTS = 1000;
+
+type OnRateLimit = (remaining: number | null, resetAt: string | null) => void;
+
+/**
+ * Follows search pagination until the last page (or GitHub's 1,000-result cap).
+ * Drops empty nodes, which search returns for items that don't match the
+ * query's type fragment.
+ */
+async function searchAll<TNode extends { id?: string }>(
+  query: string,
+  queryString: string,
+  onRateLimit: OnRateLimit,
+): Promise<TNode[]> {
+  const nodes: TNode[] = [];
+  let cursor: string | null = null;
+
+  do {
+    const result: GraphQLResponse<{ search: SearchResult<TNode> }> = await githubQuery<{
+      search: SearchResult<TNode>;
+    }>(query, { queryString, ...(cursor ? { after: cursor } : {}) });
+    onRateLimit(result.rateLimitRemaining, result.rateLimitReset);
+    const { pageInfo, nodes: page } = result.data.search;
+    nodes.push(...page.filter((node) => !!node?.id));
+    cursor = pageInfo.hasNextPage && nodes.length < MAX_RESULTS ? pageInfo.endCursor : null;
+  } while (cursor !== null);
+
+  return nodes;
 }
 
 export function useContributions() {
@@ -41,7 +60,7 @@ export function useContributions() {
     isLimited: false,
   });
 
-  const updateRateLimit = useCallback((remaining: number | null, resetAt: string | null) => {
+  const updateRateLimit = useCallback<OnRateLimit>((remaining, resetAt) => {
     if (remaining === null) return;
     setRateLimit({
       remaining,
@@ -49,105 +68,71 @@ export function useContributions() {
       isLimited: remaining < 100,
     });
     // Pause auto-refetch if rate limited
-    if (remaining < 100) {
-      queryClient.setQueryDefaults(['contributions'], { refetchInterval: false });
-    } else {
-      queryClient.setQueryDefaults(['contributions'], { refetchInterval: 5 * 60 * 1000 });
-    }
+    queryClient.setQueryDefaults(['contributions'], {
+      refetchInterval: remaining < 100 ? false : REFRESH_MS,
+    });
   }, [queryClient]);
 
-  const assignedQuery = useQuery({
-    queryKey: ['contributions', 'assigned', viewerLogin],
-    queryFn: async (): Promise<GitHubIssue[]> => {
-      const allIssues: GitHubIssue[] = [];
-      let cursor: string | null = null;
-      const queryString = buildAssignedQuery();
-
-      do {
-        const result: GraphQLResponse<AssignedIssuesResponse> = await githubQuery<AssignedIssuesResponse>(
-            ASSIGNED_ISSUES_QUERY,
-            { queryString, ...(cursor ? { after: cursor } : {}) },
-          );
-        updateRateLimit(result.rateLimitRemaining, result.rateLimitReset);
-        allIssues.push(...result.data.search.nodes);
-        cursor = result.data.search.pageInfo.hasNextPage ? result.data.search.pageInfo.endCursor : null;
-      } while (cursor !== null);
-
-      return allIssues;
-    },
+  const shared = {
     enabled: !!viewerLogin,
-    staleTime: 5 * 60 * 1000,
-    refetchInterval: rateLimit.isLimited ? false : 5 * 60 * 1000,
+    staleTime: REFRESH_MS,
+    refetchInterval: rateLimit.isLimited ? false : REFRESH_MS,
+  } as const;
+
+  const assignedQuery = useQuery({
+    ...shared,
+    queryKey: ['contributions', 'assigned', viewerLogin],
+    queryFn: () => searchAll<GitHubIssue>(ASSIGNED_ISSUES_QUERY, buildAssignedQuery(), updateRateLimit),
   });
 
   const watchedQuery = useQuery({
+    ...shared,
     queryKey: ['contributions', 'watched', viewerLogin],
-    queryFn: async (): Promise<GitHubIssue[]> => {
-      if (!viewerLogin) return [];
-      const queryString = buildWatchedQuery(viewerLogin);
-      const result = await githubQuery<WatchedIssuesResponse>(WATCHED_ISSUES_QUERY, {
-        queryString,
-      });
-      updateRateLimit(result.rateLimitRemaining, result.rateLimitReset);
-      return result.data.search.nodes;
-    },
-    enabled: !!viewerLogin,
-    staleTime: 5 * 60 * 1000,
-    refetchInterval: rateLimit.isLimited ? false : 5 * 60 * 1000,
+    queryFn: () =>
+      searchAll<GitHubIssue>(WATCHED_ISSUES_QUERY, buildWatchedQuery(viewerLogin), updateRateLimit),
   });
 
-  const assignedIssues = assignedQuery.data ?? [];
-  const watchedIssues = watchedQuery.data ?? [];
+  const authoredPRsQuery = useQuery({
+    ...shared,
+    queryKey: ['contributions', 'authored-prs', viewerLogin],
+    queryFn: () =>
+      searchAll<PullRequestSearchNode>(PULL_REQUESTS_QUERY, buildAuthoredPRsQuery(), updateRateLimit),
+  });
 
-  // Build assigned issue IDs set to avoid duplicates in watched list
-  const assignedIds = new Set(assignedIssues.map((i) => i.id));
+  const reviewRequestsQuery = useQuery({
+    ...shared,
+    queryKey: ['contributions', 'review-requests', viewerLogin],
+    queryFn: () =>
+      searchAll<PullRequestSearchNode>(PULL_REQUESTS_QUERY, buildReviewRequestedQuery(), updateRateLimit),
+  });
 
-  const allItems: DashboardItem[] = [
-    ...assignedIssues.map((issue) => {
-      const linkedPRs = extractLinkedPRs(issue);
-      const computedStatus = computeStatus({ ...issue, linkedPRs }, viewerLogin, true);
-      return {
-        issue,
-        linkedPRs,
-        computedStatus,
-        statusGroup: STATUS_GROUPS[computedStatus],
-        isAssigned: true,
-        priority: STATUS_PRIORITY[computedStatus],
-      };
-    }),
-    ...watchedIssues
-      .filter((i) => !assignedIds.has(i.id))
-      .map((issue) => {
-        const linkedPRs = extractLinkedPRs(issue);
-        const computedStatus = computeStatus({ ...issue, linkedPRs }, viewerLogin, false);
-        return {
-          issue,
-          linkedPRs,
-          computedStatus,
-          statusGroup: STATUS_GROUPS[computedStatus],
-          isAssigned: false,
-          priority: STATUS_PRIORITY[computedStatus],
-        };
-      }),
-  ].sort((a, b) => a.priority - b.priority);
+  const queries = [assignedQuery, watchedQuery, authoredPRsQuery, reviewRequestsQuery];
 
-  const isUnauthenticated =
-    (assignedQuery.error instanceof GitHubError && assignedQuery.error.status === 401) ||
-    (watchedQuery.error instanceof GitHubError && watchedQuery.error.status === 401);
+  const items = buildDashboardItems({
+    viewerLogin,
+    assignedIssues: assignedQuery.data ?? [],
+    watchedIssues: watchedQuery.data ?? [],
+    authoredPRs: authoredPRsQuery.data ?? [],
+    reviewRequestedPRs: reviewRequestsQuery.data ?? [],
+  });
+
+  const isUnauthenticated = queries.some(
+    (q) => q.error instanceof GitHubError && q.error.status === 401,
+  );
 
   function refetch() {
-    void assignedQuery.refetch();
-    void watchedQuery.refetch();
+    for (const q of queries) void q.refetch();
   }
 
   return {
-    items: allItems,
-    isLoading: assignedQuery.isLoading || watchedQuery.isLoading,
-    isError: assignedQuery.isError || watchedQuery.isError,
+    items,
+    isLoading: queries.some((q) => q.isLoading),
+    isError: queries.some((q) => q.isError),
     isUnauthenticated,
     rateLimit,
     refetch,
-    assignedCount: assignedIssues.length,
-    watchedCount: watchedIssues.filter((i) => !assignedIds.has(i.id)).length,
+    assignedCount: items.filter((i) => i.kind === 'issue' && i.isAssigned).length,
+    watchedCount: items.filter((i) => i.kind === 'issue' && !i.isAssigned).length,
+    prCount: items.filter((i) => i.kind === 'pr').length,
   };
 }
